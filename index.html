@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farooq Influencer</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body,html{font-family:'Montserrat',sans-serif;background:#000;color:#fff;scroll-behavior:smooth;}
+button{padding:12px 25px;background-color:gold;color:black;border:none;border-radius:5px;cursor:pointer;font-weight:bold;transition:0.3s;}
+button:hover{background-color:#e6c200;transform:scale(1.05);}
+input,textarea{padding:12px;border:none;border-radius:5px;width:100%;margin-bottom:10px;}
+a{text-decoration:none;color:gold;transition:0.3s;}
+a:hover{color:#fff;}
+
+/* LOGIN */
+#loginPage{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;gap:20px;}
+
+/* HOME PAGE */
+.home{display:none;}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 30px;background:#111;border-bottom:2px solid gold;position:sticky;top:0;z-index:100;}
+.logo{font-size:2.2em;font-weight:bold;color:gold;text-shadow:0 0 15px gold;animation:glow 2s ease-in-out infinite alternate;}
+@keyframes glow{from{text-shadow:0 0 5px gold,0 0 10px gold;}to{text-shadow:0 0 20px gold,0 0 40px gold;}}
+nav a{margin-left:20px;font-weight:bold;}
+section{padding:50px 30px;}
+.content{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.card{background:#111;border:2px solid gold;border-radius:15px;padding:20px;text-align:center;transition:0.3s;}
+.card:hover{transform:translateY(-10px);box-shadow:0 0 20px gold;}
+.card img{width:100%;border-radius:10px;margin-bottom:15px;}
+.comments{max-width:600px;margin:auto;}
+.comment-list div{border:1px solid gold;padding:10px;margin-top:10px;border-radius:5px;}
+footer{margin-top:50px;text-align:center;padding:15px;border-top:2px solid gold;}
+.social-icons a{margin:0 10px;font-size:1.2em;display:inline-block;}
+.fade-in{animation:fadeIn 1s ease-in-out;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* ADMIN PANEL */
+#adminPanel{display:none;background:#111;padding:20px;margin:30px;border:2px solid gold;border-radius:10px;}
+#adminPanel h2{color:gold;text-align:center;margin-bottom:20px;}
+.admin-comment{border:1px solid gold;padding:10px;margin-top:10px;border-radius:5px;display:flex;justify-content:space-between;align-items:center;}
+.admin-comment button{padding:5px 10px;background:red;color:#fff;border:none;border-radius:3px;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+<h1 style="color:gold;">Farooq Influencer Login</h1>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<!-- HOME PAGE -->
+<div class="home fade-in" id="homePage">
+
+<header>
+<div class="logo">Farooq Influencer</div>
+<nav>
+<a href="#services">Services</a>
+<a href="#digital-ideas">Ideas</a>
+<a href="#payment">Payment</a>
+<a href="#comments">Comments</a>
+<a href="#contact">Contact</a>
+<a href="#adminPanel" id="adminLink" style="display:none;">Admin</a>
+</nav>
+</header>
+
+<section id="welcome" style="text-align:center;margin-bottom:50px;">
+<h2 style="color:gold;">Welcome, <span id="userDisplay"></span>!</h2>
+<p>Your ultimate digital marketing influencer hub.</p>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<h2 style="color:gold;text-align:center;margin-bottom:30px;">Our Services</h2>
+<div class="content">
+<div class="card"><img src="https://via.placeholder.com/300x150?text=Payment+Options"><h3>Payment Options</h3><p>PayPal, Card, Crypto.</p></div>
+<div class="card"><img src="https://via.placeholder.com/300x150?text=Marketing"><h3>Marketing Strategies</h3><p>Real accounts and analytics.</p></div>
+<div class="card"><img src="https://via.placeholder.com/300x150?text=Analytics"><h3>Analytics</h3><p>Track and optimize campaigns.</p></div>
+</div>
+</section>
+
+<!-- DIGITAL MARKETING IDEAS -->
+<section id="digital-ideas">
+<h2 style="color:gold;text-align:center;margin-bottom:30px;">Digital Marketing Ideas</h2>
+<div class="content">
+<div class="card"><img src="https://via.placeholder.com/300x150?text=Social+Media+Growth"><h3>Social Media Growth</h3></div>
+<div class="card"><img src="https://via.placeholder.com/300x150?text=Ads+Strategy"><h3>Ads Strategy</h3></div>
+<div class="card"><img src="https://via.placeholder.com/300x150?text=Content+Planning"><h3>Content Planning</h3></div>
+</div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+<h2 style="color:gold;text-align:center;margin-bottom:30px;">Payment Methods</h2>
+<div class="content">
+<div class="card"><img src="https://via.placeholder.com/300x150?text=Paypal"><h3>PayPal</h3><button onclick="alert('PayPal Payment Demo')">Pay</button></div>
+<div class="card"><img src="https://via.placeholder.com/300x150?text=Credit+Card"><h3>Credit/Debit</h3><button onclick="alert('Credit/Debit Payment Demo')">Pay</button></div>
+<div class="card"><img src="https://via.placeholder.com/300x150?text=Crypto"><h3>Crypto</h3><button onclick="alert('Crypto Payment Demo')">Pay</button></div>
+</div>
+</section>
+
+<!-- COMMENTS -->
+<section id="comments">
+<h2 style="color:gold;text-align:center;margin-bottom:20px;">Leave a Comment</h2>
+<div class="comments">
+<input type="text" id="commentName" placeholder="Your Name">
+<textarea id="commentText" rows="4" placeholder="Your Comment"></textarea>
+<button onclick="addComment()">Submit Comment</button>
+<div class="comment-list" id="commentList"></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2 style="color:gold;text-align:center;margin-bottom:20px;">Contact Us</h2>
+<div class="comments">
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="4" placeholder="Your Message"></textarea>
+<button>Send Message</button>
+</div>
+</section>
+
+<!-- ADMIN PANEL -->
+<section id="adminPanel">
+<h2>Admin Panel</h2>
+<div id="adminCommentList"></div>
+</section>
+
+<footer>
+<p>&copy; 2025 Farooq Influencer | All Rights Reserved</p>
+<div class="social-icons">
+<a href="#">&#xf09a;</a>
+<a href="#">&#xf16d;</a>
+<a href="#">&#xf099;</a>
+</div>
+</footer>
+
+<script>
+let comments=[];
+
+// LOGIN
+function login(){
+let username=document.getElementById('username').value;
+let password=document.getElementById('password').value;
+if(username && password){
+document.getElementById('loginPage').style.display='none';
+document.getElementById('homePage').style.display='block';
+document.getElementById('userDisplay').innerText=username;
+// show admin panel link for admin username
+if(username.toLowerCase()==='admin'){document.getElementById('adminLink').style.display='inline';}
+}else{alert('Please enter username and password!');}
+}
+
+// ADD COMMENT
+function addComment(){
+let name=document.getElementById('commentName').value;
+let text=document.getElementById('commentText').value;
+if(name && text){
+let comment={name,text};
+comments.unshift(comment);
+renderComments();
+document.getElementById('commentName').value='';
+document.getElementById('commentText').value='';
+}else alert('Enter name and comment!');
+}
+
+// RENDER COMMENTS
+function renderComments(){
+let list=document.getElementById('commentList');
+list.innerHTML='';
+let adminList=document.getElementById('adminCommentList');
+adminList.innerHTML='';
+comments.forEach((c,i)=>{
+// User View
+let div=document.createElement('div');
+div.innerHTML=`<strong style="color:gold;">${c.name}:</strong> ${c.text}`;
+list.appendChild(div);
+// Admin View
+let adminDiv=document.createElement('div');
+adminDiv.className='admin-comment';
+adminDiv.innerHTML=`<span><strong style="color:gold;">${c.name}:</strong> ${c.text}</span>`;
+let btn=document.createElement('button'); btn.innerText='Delete';
+btn.onclick=()=>{comments.splice(i,1);renderComments();}
+adminDiv.appendChild(btn);
+adminList.appendChild(adminDiv);
+});
+}
+</script>
+
+</body>
+</html>
